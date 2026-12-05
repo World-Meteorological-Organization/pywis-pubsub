@@ -3,6 +3,9 @@ name: test-publish-subscribe-download
 on:
   [ push, pull_request ]
     
+env:
+    PYWIS_PUBSUB_GDC_URL: ${{ secrets.PYWIS_PUBSUB_GDC_URL }}
+
 jobs:
   test-publish-subscribe-download:
     runs-on: ubuntu-24.04
