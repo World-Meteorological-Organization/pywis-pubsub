@@ -18,6 +18,8 @@ jobs:
           pip3 install ".[test]"
           pywis-pubsub --version
           pywis-pubsub bundle sync
+          # manually copy wnm schema
+          cp -f wis2-notification-message-bundled.json ~/.pywis-pubsub/wis2-notification-message/wis2-notification-message-bundled.json
       - name: run mosquitto container, detached
         run: |
           docker run --rm -d -p 1883:1883 -v $PWD/.github/workflows/test-data/mosquitto.conf:/mosquitto/config/mosquitto.conf --name pywis_pubsub-mqtt eclipse-mosquitto

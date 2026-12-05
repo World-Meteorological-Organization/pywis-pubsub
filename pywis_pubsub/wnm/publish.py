@@ -185,8 +185,11 @@ def create_message(topic: str, content_type: str,
             'size': url_info['size']
         }
 
-    if metadata_id is not None:
-        message['properties']['metadata_id'] = metadata_id
+    if metadata_id is None:
+        msg = 'Missing mandatory metadata_id'
+        raise RuntimeError(msg)
+
+    message['properties']['metadata_id'] = metadata_id
 
     if wigos_station_identifier is not None:
         message['properties']['wigos_station_identifier'] = wigos_station_identifier  # noqa
@@ -223,6 +226,9 @@ def publish(ctx, wnm, config, url, topic, datetime_,
 
     if wnm is None and url is None:
         raise click.ClickException('missing required arguments')
+
+    if metadata_id is None:
+        raise click.ClickException('missing required metadata-id')
 
     config = util.yaml_load(config)
 
