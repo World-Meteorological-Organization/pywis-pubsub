@@ -55,6 +55,10 @@ def on_message_handler(client, userdata, msg):
     elif 'http://wis.wmo.int/spec/wme/1/conf/monitoring-event-message-core' in msg_dict.get('data', {}).get('conformsTo', []):  # noqa
         mtype = 'wmem'
 
+    if mtype is None:
+        LOGGER.error('No conformance found; cannot determine message type')
+        return
+
     try:
         if userdata.get('validate_message', False):
             LOGGER.debug('Validating message')
