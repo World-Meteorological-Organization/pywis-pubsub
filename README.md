@@ -128,9 +128,6 @@ vim pub-local.yml # update accordingly to configure publishing options
 # data-url=http://www.meteo.xx/stationXYZ-20221111085500.bufr4 
 # lon,lat,elevation=33.8,11.8,112
 # wigos_station_identifier=0-20000-12345
-pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345
-
-# publish a message with a WCMP2 metadata id
 pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "urn:wmo:md:org-foo-test:htebmal2001"
 
 # publish a message with a datetime (instant)

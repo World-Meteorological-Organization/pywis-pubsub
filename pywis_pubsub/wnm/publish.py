@@ -227,7 +227,7 @@ def publish(ctx, wnm, config, url, topic, datetime_,
     if wnm is None and url is None:
         raise click.ClickException('missing required arguments')
 
-    if metadata_id is None:
+    if wnm is None and metadata_id is None:
         raise click.ClickException('missing required metadata-id')
 
     config = util.yaml_load(config)

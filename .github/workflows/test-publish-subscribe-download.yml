@@ -34,7 +34,7 @@ jobs:
           rm -rf .github/workflows/test-data/*.bufr4
           pywis-pubsub subscribe --config .github/workflows/test-data/wnm/sub-no-msg-validation.yml --download > /tmp/subscribe.log &
           sleep 1
-          pywis-pubsub wnm publish --config .github/workflows/test-data/wnm/pub-config.yml -u https://wmostorage.blob.core.windows.net/wmo-public/wmo-information-system/pywis-pubsub-test/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4 -g 33.8025,-11.8415 -w 0-454-2-AWSCHIKANGAWA
+          pywis-pubsub wnm publish --config .github/workflows/test-data/wnm/pub-config.yml -u https://wmostorage.blob.core.windows.net/wmo-public/wmo-information-system/pywis-pubsub-test/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4 -g 33.8025,-11.8415 -w 0-454-2-AWSCHIKANGAWA --metadata-id "urn:wmo:md:mw-dccms:core.surface-based-observations.synop"
           sleep 1
           less /tmp/subscribe.log
           ls -lh .github/workflows/test-data/origin/a/wis2/mwi/malawi_wmo_demo/data/core/weather/surface-based-observations/synop/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4
@@ -43,7 +43,7 @@ jobs:
           rm -rf .github/workflows/test-data/*.bufr4
           pywis-pubsub subscribe --config .github/workflows/test-data/wnm/sub-with-msg-validation.yml --download > /tmp/subscribe.log &
           sleep 1
-          pywis-pubsub wnm publish --config .github/workflows/test-data/wnm/pub-config.yml -u https://wmostorage.blob.core.windows.net/wmo-public/wmo-information-system/pywis-pubsub-test/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4 -g 33.8025,-11.8415 -w 0-454-2-AWSCHIKANGAWA
+          pywis-pubsub wnm publish --config .github/workflows/test-data/wnm/pub-config.yml -u https://wmostorage.blob.core.windows.net/wmo-public/wmo-information-system/pywis-pubsub-test/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4 -g 33.8025,-11.8415 -w 0-454-2-AWSCHIKANGAWA --metadata-id "urn:wmo:md:mw-dccms:core.surface-based-observations.synop"
           sleep 1
           less /tmp/subscribe.log
           ls -lh .github/workflows/test-data/origin/a/wis2/mwi/malawi_wmo_demo/data/core/weather/surface-based-observations/synop/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4

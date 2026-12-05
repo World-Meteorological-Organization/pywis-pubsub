@@ -13,6 +13,7 @@
     },
     "properties": {
         "data_id": "origin/a/wis2/mwi/malawi_wmo_demo/data/core/weather/surface-based-observations/synop/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4",
+        "metadata_id": "urn:wmo:md:mw-dccms:core.surface-based-observations.synop",
         "pubtime": "2023-02-17T12:35:27Z",
         "urn:wmo:md:mw-dccms:core.surface-based-observations.synop",
         "integrity": {
