@@ -128,22 +128,19 @@ vim pub-local.yml # update accordingly to configure publishing options
 # data-url=http://www.meteo.xx/stationXYZ-20221111085500.bufr4 
 # lon,lat,elevation=33.8,11.8,112
 # wigos_station_identifier=0-20000-12345
-pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345
-
-# publish a message with a WCMP2 metadata id
-pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "x-urn:wmo:md:test-foo:htebmal2001"
+pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "urn:wmo:md:org-foo-test:htebmal2001"
 
 # publish a message with a datetime (instant)
-pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "x-urn:wmo:md:test-foo:htebmal2001" --datetime 2024-01-08T22:56:23Z
+pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "urn:wmo:md:org-foo-test:htebmal2001" --datetime 2024-01-08T22:56:23Z
 
 # publish a message with a start and end datetime (extent)
-pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "x-urn:wmo:md:test-foo:htebmal2001" --datetime 2024-01-08T20:56:23Z/2024-01-08T22:56:43Z
+pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "urn:wmo:md:org-foo-test:htebmal2001" --datetime 2024-01-08T20:56:23Z/2024-01-08T22:56:43Z
 
 # publish a message as a data update
-pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "x-urn:wmo:md:test-foo:htebmal2001" --operation update
+pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "urn:wmo:md:org-foo-test:htebmal2001" --operation update
 
 # publish a message as a data deletion
-pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "x-urn:wmo:md:test-foo:htebmal2001" --operation delete
+pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml -u https://example.org/stationXYZ-20221111085500.bufr4 -g 33.8,-11.8,8.112 -w 0-20000-12345 --metadata-id "urn:wmo:md:org-foo-test:htebmal2001" --operation delete
 
 # publish a message from file on disk
 pywis-pubsub wnm publish --topic origin/a/wis2/centre-id/data/core/weather --config pub-local.yml --wnm my_message.json
@@ -205,7 +202,7 @@ message = create_message(
         identifier='stationXYZ-20221111085500', 
         datetime_=datetime.now(timezone.utc),
         geometry=[33.8, -11.8, 123],
-        metadata_id='x-urn:wmo:md:test-foo:htebmal2001',
+        metadata_id='urn:wmo:md:org-foo-test:htebmal2001',
         wigos_station_identifier='0-20000-12345',
         operation='update'
 )

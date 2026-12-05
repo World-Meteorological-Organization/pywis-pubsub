@@ -144,6 +144,13 @@ class WNMETSTest(unittest.TestCase):
             with self.assertRaises(TestSuiteError):
                 ts.raise_for_status()
 
+        with open(get_abspath('test_wnm_invalid_metadata_id.json')) as fh:
+            ts = WNMTestSuite(json.load(fh))
+
+            with self.assertRaises(ValueError):
+                _ = ts.run_tests(fail_on_schema_validation=True)
+                ts.raise_for_status()
+
 
 class WNMKPITest(unittest.TestCase):
     """WNM KPI tests of tests"""
@@ -165,10 +172,10 @@ class WNMKPITest(unittest.TestCase):
 
         results = kpis.evaluate()
 
-        self.assertEqual(results['summary']['total'], 2)
-        self.assertEqual(results['summary']['score'], 0)
-        self.assertEqual(results['summary']['percentage'], 0)
-        self.assertEqual(results['summary']['grade'], 0)
+        self.assertEqual(results['summary']['total'], 1)
+        self.assertEqual(results['summary']['score'], 1)
+        self.assertEqual(results['summary']['percentage'], 100)
+        self.assertEqual(results['summary']['grade'], 'A')
 
     def test_calculate_grade(self):
         self.assertEqual(calculate_grade(98), 'A')

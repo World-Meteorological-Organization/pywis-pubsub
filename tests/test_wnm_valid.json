@@ -19,6 +19,7 @@
             "value": "A2KNxvks...S8qfSCw=="
         },
         "data_id": "wis2/CAN/eccc-msc/data/core/weather/surface-based-obs/landFixed/UANT01_CWAO_200445___15103.bufr4",
+        "metadata_id": "urn:wmo:md:ca-eccc-msc:e50a9544-eee2-460c-a8b1-1a92a487d060",
         "content": {
             "encoding": "utf-8",
             "value": "encoded bytes from the file",

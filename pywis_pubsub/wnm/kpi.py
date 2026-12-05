@@ -71,7 +71,7 @@ class WNMKeyPerformanceIndicators:
                   and comments
         """
 
-        total = 2
+        total = 1
         score = 0
         comments = []
 
@@ -79,28 +79,23 @@ class WNMKeyPerformanceIndicators:
 
         LOGGER.info(f'Running {name}')
 
-        if 'metadata_id' in self.data['properties']:
+        metadata_id = self.data['properties']['metadata_id']
+
+        gdc_url = os.environ.get('PYWIS_PUBSUB_GDC_URL')
+
+        if gdc_url is None:
+            msg = 'PYWIS_PUBSUB_GDC_URL environment variable not set'
+            raise RuntimeError(msg)
+
+        url = f'{gdc_url}/collections/wis2-discovery-metadata/items/{metadata_id}'  # noqa
+
+        LOGGER.debug(f'Checking for discovery metadata at {url}')
+        response = requests.get(url)
+        try:
+            response.raise_for_status()
             score += 1
-
-            metadata_id = self.data['properties']['metadata_id']
-
-            gdc_url = os.environ.get('PYWIS_PUBSUB_GDC_URL')
-
-            if gdc_url is None:
-                msg = 'PYWIS_PUBSUB_GDC_URL environment variable not set'
-                raise RuntimeError(msg)
-
-            url = f'{gdc_url}/collections/wis2-discovery-metadata/items/{metadata_id}'  # noqa
-
-            LOGGER.debug(f'Checking for discovery metadata at {url}')
-            response = requests.get(url)
-            try:
-                response.raise_for_status()
-                score += 1
-            except requests.exceptions.HTTPError:
-                comments.append(f'Discovery metadata not found at {url}')
-        else:
-            comments.append('No metadata identifier found in notification')
+        except requests.exceptions.HTTPError:
+            comments.append(f'Discovery metadata not found at {url}')
 
         return name, total, score, comments
 
