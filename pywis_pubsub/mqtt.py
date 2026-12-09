@@ -24,7 +24,8 @@ import logging
 import random
 import ssl
 from typing import Any, Callable
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
+
 
 from paho.mqtt import client as mqtt_client
 from pywis_pubsub import util
@@ -79,7 +80,7 @@ class MQTTPubSubClient:
             LOGGER.debug('Setting credentials')
             self.conn.username_pw_set(
                 self.broker_url.username,
-                self.broker_url.password)
+                unquote(self.broker_url.password))
 
         # guess the port if not specified from the scheme
         if self.port is None:
