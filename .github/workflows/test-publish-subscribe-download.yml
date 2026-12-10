@@ -3,6 +3,9 @@ name: test-publish-subscribe-download
 on:
   [ push, pull_request ]
     
+env:
+    PYWIS_PUBSUB_GDC_URL: ${{ secrets.PYWIS_PUBSUB_GDC_URL }}
+
 jobs:
   test-publish-subscribe-download:
     runs-on: ubuntu-24.04
@@ -18,6 +21,8 @@ jobs:
           pip3 install ".[test]"
           pywis-pubsub --version
           pywis-pubsub bundle sync
+          # manually copy wnm schema
+          cp -f wis2-notification-message-bundled.json ~/.pywis-pubsub/wis2-notification-message/wis2-notification-message-bundled.json
       - name: run mosquitto container, detached
         run: |
           docker run --rm -d -p 1883:1883 -v $PWD/.github/workflows/test-data/mosquitto.conf:/mosquitto/config/mosquitto.conf --name pywis_pubsub-mqtt eclipse-mosquitto
@@ -29,7 +34,7 @@ jobs:
           rm -rf .github/workflows/test-data/*.bufr4
           pywis-pubsub subscribe --config .github/workflows/test-data/wnm/sub-no-msg-validation.yml --download > /tmp/subscribe.log &
           sleep 1
-          pywis-pubsub wnm publish --config .github/workflows/test-data/wnm/pub-config.yml -u https://wmostorage.blob.core.windows.net/wmo-public/wmo-information-system/pywis-pubsub-test/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4 -g 33.8025,-11.8415 -w 0-454-2-AWSCHIKANGAWA
+          pywis-pubsub wnm publish --config .github/workflows/test-data/wnm/pub-config.yml -u https://wmostorage.blob.core.windows.net/wmo-public/wmo-information-system/pywis-pubsub-test/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4 -g 33.8025,-11.8415 -w 0-454-2-AWSCHIKANGAWA --metadata-id "urn:wmo:md:mw-dccms:core.surface-based-observations.synop"
           sleep 1
           less /tmp/subscribe.log
           ls -lh .github/workflows/test-data/origin/a/wis2/mwi/malawi_wmo_demo/data/core/weather/surface-based-observations/synop/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4
@@ -38,7 +43,7 @@ jobs:
           rm -rf .github/workflows/test-data/*.bufr4
           pywis-pubsub subscribe --config .github/workflows/test-data/wnm/sub-with-msg-validation.yml --download > /tmp/subscribe.log &
           sleep 1
-          pywis-pubsub wnm publish --config .github/workflows/test-data/wnm/pub-config.yml -u https://wmostorage.blob.core.windows.net/wmo-public/wmo-information-system/pywis-pubsub-test/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4 -g 33.8025,-11.8415 -w 0-454-2-AWSCHIKANGAWA
+          pywis-pubsub wnm publish --config .github/workflows/test-data/wnm/pub-config.yml -u https://wmostorage.blob.core.windows.net/wmo-public/wmo-information-system/pywis-pubsub-test/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4 -g 33.8025,-11.8415 -w 0-454-2-AWSCHIKANGAWA --metadata-id "urn:wmo:md:mw-dccms:core.surface-based-observations.synop"
           sleep 1
           less /tmp/subscribe.log
           ls -lh .github/workflows/test-data/origin/a/wis2/mwi/malawi_wmo_demo/data/core/weather/surface-based-observations/synop/WIGOS_0-454-2-AWSCHIKANGAWA_20221109T135500.bufr4
